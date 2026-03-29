@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<application-state>
+  <context id="">
+    <application id="org.gnome.Nautilus.desktop" score="0" last-seen="1774466559"/>
+    <application id="nautilus-autorun-software.desktop" score="0" last-seen="0"/>
+    <application id="org.gnome.Terminal.desktop" score="20" last-seen="1774466610"/>
+  </context>
+</application-state>

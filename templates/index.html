@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8"><title>Socratic AI Tutor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>.chat-gradient { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }</style>
+</head>
+<body class="chat-gradient min-h-screen flex items-center justify-center p-4 text-gray-800">
+    <div class="bg-white/95 backdrop-blur w-full max-w-2xl rounded-2xl shadow-2xl flex flex-col h-[80vh]">
+        <div class="p-6 border-b flex justify-between items-center">
+            <h1 class="text-2xl font-bold">Sokratovský Průvodce</h1>
+        </div>
+        <div id="chat-box" class="flex-1 overflow-y-auto p-6 space-y-4 bg-gray-50"></div>
+        <div class="p-4 border-t bg-white rounded-b-2xl">
+            <div class="flex gap-2">
+                <input type="text" id="user-input" class="flex-1 border rounded-xl px-4 py-2" placeholder="Zeptejte se...">
+                <button onclick="sendMessage()" class="bg-indigo-600 text-white px-6 py-2 rounded-xl">Odeslat</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        const chatBox = document.getElementById('chat-box');
+        const input = document.getElementById('user-input');
+        function append(text, user) {
+            const d = document.createElement('div');
+            d.className = `flex ${user ? 'justify-end' : 'justify-start'}`;
+            d.innerHTML = `<div class="${user ? 'bg-indigo-600 text-white' : 'bg-white border'} p-3 rounded-xl shadow-sm max-w-[85%]">${text}</div>`;
+            chatBox.appendChild(d);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+        async function sendMessage() {
+            const m = input.value.trim(); if(!m) return;
+            append(m, true); input.value = '';
+            const res = await fetch('/chat', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({message:m})});
+            const data = await res.json(); append(data.reply, false);
+        }
+        input.addEventListener('keypress', (e) => e.key === 'Enter' && sendMessage());
+    </script>
+</body>
+</html>
